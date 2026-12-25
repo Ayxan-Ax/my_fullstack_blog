@@ -11,7 +11,7 @@ function createToken(userId: number, role: string) {
   return jwt.sign({ userId, role }, JWT_SECRET, { expiresIn: "7d" });
 }
 
-// POST /api/auth/register
+
 router.post("/register", async (req, res) => {
   try {
     const { email, username, password } = req.body;

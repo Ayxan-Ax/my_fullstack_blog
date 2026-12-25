@@ -16,6 +16,7 @@ function deleteImageFile(imageUrl: string | null) {
   }
 }
 
+
 router.get("/", async (_req, res) => {
   try {
     const posts = await prisma.post.findMany({
@@ -31,6 +32,7 @@ router.get("/", async (_req, res) => {
     res.status(500).json({ error: "Failed to fetch posts" });
   }
 });
+
 
 router.get("/:id", async (req, res) => {
   try {
@@ -55,6 +57,7 @@ router.get("/:id", async (req, res) => {
     res.status(500).json({ error: "Failed to fetch post" });
   }
 });
+
 
 router.post("/", authMiddleware, upload.single("image"), async (req: AuthRequest, res) => {
   try {
@@ -89,6 +92,7 @@ router.post("/", authMiddleware, upload.single("image"), async (req: AuthRequest
     res.status(500).json({ error: "Failed to create post" });
   }
 });
+
 
 router.put("/:id", authMiddleware, upload.single("image"), async (req: AuthRequest, res) => {
   try {
@@ -143,7 +147,6 @@ router.put("/:id", authMiddleware, upload.single("image"), async (req: AuthReque
     res.status(500).json({ error: "Failed to update post" });
   }
 });
-
 
 router.delete("/:id", authMiddleware, async (req: AuthRequest, res) => {
   try {
