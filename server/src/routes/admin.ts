@@ -6,7 +6,7 @@ const router = Router();
 
 router.use(authMiddleware, adminMiddleware);
 
-// GET /api/admin/users
+
 router.get("/users", async (_req, res) => {
   try {
     const users = await prisma.user.findMany({
@@ -27,7 +27,6 @@ router.get("/users", async (_req, res) => {
   }
 });
 
-// GET /api/admin/posts (includes unpublished)
 router.get("/posts", async (_req, res) => {
   try {
     const posts = await prisma.post.findMany({
@@ -43,7 +42,7 @@ router.get("/posts", async (_req, res) => {
   }
 });
 
-// PATCH /api/admin/posts/:id/toggle
+
 router.patch("/posts/:id/toggle", async (req, res) => {
   try {
     const id = Number(req.params.id);
